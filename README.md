@@ -4,7 +4,7 @@ SupportDesk is a web-based Customer Support Management System designed to help m
 
 The project is being developed using React for the frontend and FastAPI for the backend.
 
-## 🚀 Tech Stack
+## Tech Stack
 
 ### Frontend
 - React.js
