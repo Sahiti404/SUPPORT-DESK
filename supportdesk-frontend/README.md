@@ -1,16 +1,95 @@
-# React + Vite
+# SupportDesk – Customer Support Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SupportDesk is a web-based Customer Support Management System designed to help manage customer queries, track support tickets, and organize issue resolution through a simple and intuitive interface.
 
-Currently, two official plugins are available:
+The project is being developed using React for the frontend and FastAPI for the backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Tech Stack
 
-## React Compiler
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+- React Router DOM
+- Lucide React
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Backend
+- Python
+- FastAPI
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Ticket listing and management
+- Create new support tickets
+- View individual ticket details
+- Navigate between application pages
+- Shared ticket state management
+
+*Features are being developed incrementally.*
+
+## 📁 Project Structure
+
+```text
+SUPPORT-DESK/
+│
+└── supportdesk-frontend/
+    ├── public/
+    ├── src/
+    │   ├── components/
+    │   │   └── Navbar.jsx
+    │   ├── pages/
+    │   │   ├── TicketList.jsx
+    │   │   ├── CreateTicket.jsx
+    │   │   └── TicketDetail.jsx
+    │   ├── App.jsx
+    │   ├── App.css
+    │   ├── index.css
+    │   └── main.jsx
+    │
+    ├── index.html
+    ├── package.json
+    └── vite.config.js
+```
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Python (for the backend, when integrated)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Sahiti404/SUPPORT-DESK.git
+```
+
+### 2. Navigate to the frontend directory
+
+```bash
+cd SUPPORT-DESK/supportdesk-frontend
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal to access the application.
+
+## 🛠️ Development Status
+
+The project is currently under development.
+
+The initial React application setup, navigation, routing, and ticket state management have been established. Additional frontend features and backend integration will be developed in subsequent stages.
+
