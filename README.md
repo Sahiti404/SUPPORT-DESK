@@ -93,8 +93,4 @@ The project is currently under development.
 
 The initial React application setup, navigation, routing, and ticket state management have been established. Additional frontend features and backend integration will be developed in subsequent stages.
 
-## 👩‍💻 Author
 
-**Sahiti**
-
-GitHub: [@Sahiti404](https://github.com/Sahiti404)
