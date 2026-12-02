@@ -1,0 +1,23 @@
+/* This is global styling */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #222;
+}
+
+a {
+  text-decoration: none;
+  color: #2563eb;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
