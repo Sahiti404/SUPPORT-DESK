@@ -1,0 +1,9 @@
+# Python virtual environment
+supportdesk-backend/.venv/
+
+# Python cache files
+**/__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
