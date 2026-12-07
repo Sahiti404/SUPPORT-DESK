@@ -4,17 +4,40 @@ import { Link } from "react-router-dom";
 
 function TicketList({ tickets }) {
 
-  const [filter, setFilter] = useState("All");
+  // Search state
+  const [search, setSearch] = useState("");
 
-  const filteredTickets =
-    filter === "All"
-      ? tickets
-      : tickets.filter(
-          (ticket) => ticket.status === filter
-        );
+  // Filter states
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [categoryFilter, setCategoryFilter] = useState("All");
+  const [priorityFilter, setPriorityFilter] = useState("All");
 
-  // Keep the existing return JSX from the previous version.
+  // Apply search and filters
+  const filteredTickets = tickets.filter((ticket) => {
 
+    const matchesSearch = ticket.title
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesStatus =
+      statusFilter === "All" ||
+      ticket.status === statusFilter;
+
+    const matchesCategory =
+      categoryFilter === "All" ||
+      ticket.category === categoryFilter;
+
+    const matchesPriority =
+      priorityFilter === "All" ||
+      ticket.priority === priorityFilter;
+
+    return (
+      matchesSearch &&
+      matchesStatus &&
+      matchesCategory &&
+      matchesPriority
+    );
+  });
 
   return (
     <div className="container">
@@ -23,24 +46,74 @@ function TicketList({ tickets }) {
 
       <p>Manage and track customer issues.</p>
 
+      {/* Search */}
+      <div className="filter-section">
+
+        <label>Search Tickets: </label>
+
+        <input
+          type="text"
+          placeholder="Search by ticket title..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+      </div>
+
+      {/* Status Filter */}
       <div className="filter-section">
 
         <label>Filter by Status: </label>
 
         <select
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
         >
-
           <option value="All">All</option>
           <option value="Open">Open</option>
           <option value="In Progress">In Progress</option>
           <option value="Resolved">Resolved</option>
-
+          <option value="Closed">Closed</option>
         </select>
 
       </div>
 
+      {/* Category Filter */}
+      <div className="filter-section">
+
+        <label>Filter by Category: </label>
+
+        <select
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+        >
+          <option value="All">All</option>
+          <option value="Authentication">Authentication</option>
+          <option value="Billing">Billing</option>
+          <option value="Payment">Payment</option>
+          <option value="Account">Account</option>
+        </select>
+
+      </div>
+
+      {/* Priority Filter */}
+      <div className="filter-section">
+
+        <label>Filter by Priority: </label>
+
+        <select
+          value={priorityFilter}
+          onChange={(e) => setPriorityFilter(e.target.value)}
+        >
+          <option value="All">All</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+
+      </div>
+
+      {/* Ticket List */}
       <div className="ticket-list">
 
         {filteredTickets.map((ticket) => (
@@ -80,6 +153,10 @@ function TicketList({ tickets }) {
         )}
 
       </div>
+
+      <p>
+        Showing {filteredTickets.length} of {tickets.length} tickets.
+      </p>
 
     </div>
   );
